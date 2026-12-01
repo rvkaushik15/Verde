@@ -1,6 +1,7 @@
 @echo off
 setlocal
-cd /d "%~dp0" || exit /b 1
+set "PROJECT_ROOT=%~dp0..\.."
+cd /d "%PROJECT_ROOT%" || exit /b 1
 if /i "%~1"=="started" goto serve
 call "%~dp0setup.bat"
 if errorlevel 1 (

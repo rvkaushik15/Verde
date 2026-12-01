@@ -13,7 +13,7 @@ from .models import Item
 class CatalogPageView(TemplateView):
     """Render the browser UI; catalog data is fetched from the public API."""
 
-    template_name = "catalog.html"
+    template_name = "catalog/index.html"
 
 
 class ItemDetailView(APIView):

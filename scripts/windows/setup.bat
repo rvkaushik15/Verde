@@ -1,6 +1,7 @@
 @echo off
 setlocal
-cd /d "%~dp0" || exit /b 1
+set "PROJECT_ROOT=%~dp0..\.."
+cd /d "%PROJECT_ROOT%" || exit /b 1
 if /i "%~1"=="--reset-database" (
     echo Stop the Django server before resetting. This removes local registrations and catalog changes.
     choice /c YN /n /m "Are you sure you want to reset the local assessment database? Y/N "
@@ -34,13 +35,13 @@ if errorlevel 1 goto failed
 :validate_venv
 "%ASSESSMENT_PYTHON%" -c "import sys; sys.exit(sys.version_info < (3, 11))"
 if errorlevel 1 (
-    echo The existing .venv needs Python 3.11 or newer. Rename .venv and run START_HERE.bat again.
+    echo The existing .venv needs Python 3.11 or newer. Rename .venv and run start.bat again.
     exit /b 1
 )
 echo Python detected.
 
 echo Installing dependencies from the bundled wheels...
-"%ASSESSMENT_PYTHON%" -m pip --disable-pip-version-check install --no-index --no-cache-dir --find-links "%~dp0wheels" -r requirements.txt
+"%ASSESSMENT_PYTHON%" -m pip --disable-pip-version-check install --no-index --no-cache-dir --find-links "%PROJECT_ROOT%\vendor\wheels" -r requirements.txt
 if errorlevel 1 goto failed
 
 if not exist "data\." mkdir "data"

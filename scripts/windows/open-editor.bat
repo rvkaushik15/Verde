@@ -1,6 +1,7 @@
 @echo off
 setlocal
-cd /d "%~dp0" || exit /b 1
+set "PROJECT_ROOT=%~dp0..\.."
+cd /d "%PROJECT_ROOT%" || exit /b 1
 where code >nul 2>&1
 if errorlevel 1 (
     explorer .

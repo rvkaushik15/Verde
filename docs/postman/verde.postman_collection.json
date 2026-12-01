@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "Django Backend Assessment",
+    "name": "Verde API",
     "description": "Local requests and assertions for registration and the supplied 20-product catalog.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },

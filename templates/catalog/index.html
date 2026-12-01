@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#173f3a">
   <meta name="description" content="Verde is a considered catalog of useful things for everyday life.">
   <title>Verde — Everyday, well chosen</title>
-  <link rel="stylesheet" href="{% static 'css/catalog.css' %}">
+  <link rel="stylesheet" href="{% static 'catalog/css/catalog.css' %}">
 </head>
 <body>
   <a class="skip-link" href="#catalog">Skip to collection</a>
@@ -49,6 +49,6 @@
   <div class="modal" id="quick-view-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="quick-view-title"><div class="modal-backdrop" data-close-quick-view></div><div class="modal-card quick-view-card"><button class="modal-close" type="button" data-close-quick-view aria-label="Close product details">×</button><div id="quick-view-content"><div class="quick-loading"><span></span><p>Opening this piece…</p></div></div></div></div>
   <div class="modal" id="compare-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="compare-title"><div class="modal-backdrop" data-close-compare></div><div class="modal-card compare-modal-card"><button class="modal-close" type="button" data-close-compare aria-label="Close comparison">×</button><p class="eyebrow">Your side-by-side</p><h2 id="compare-title">See the details, clearly.</h2><div class="comparison-table" id="comparison-table"></div></div></div>
   <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
-  <script src="{% static 'js/catalog.js' %}" defer></script>
+  <script src="{% static 'catalog/js/catalog.js' %}" defer></script>
 </body>
 </html>
